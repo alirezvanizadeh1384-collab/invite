@@ -1,0 +1,1537 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>یه دعوت‌نامه خاص برای تو 💌</title>
+
+  <!-- Google Font: Vazirmatn -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Vazirmatn', 'sans-serif'],
+          },
+          colors: {
+            blush: '#fff1f2',
+            cream: '#fdf8f6',
+            roseDeep: '#e11d48',
+            goldAccent: '#d97706',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    * {
+      font-family: 'Vazirmatn', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: linear-gradient(135deg, #fff1f2 0%, #fdf8f6 45%, #ffe4e6 100%);
+      min-height: 100vh;
+      color: #1f2937;
+      overflow-x: hidden;
+    }
+
+    /* Glassmorphism Card */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 20px 50px -15px rgba(225, 29, 72, 0.14), 0 4px 16px rgba(0, 0, 0, 0.04);
+    }
+
+    /* Floating background hearts */
+    .floating-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .float-item {
+      position: absolute;
+      bottom: -40px;
+      opacity: 0;
+      animation: floatUp linear infinite;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(0.8) rotate(0deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.45;
+      }
+      85% {
+        opacity: 0.35;
+      }
+      100% {
+        transform: translateY(-110vh) scale(1.15) rotate(25deg);
+        opacity: 0;
+      }
+    }
+
+    /* Step transitions */
+    .step-section {
+      display: none;
+      animation: fadeSlideIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .step-section.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Envelope Styles & Animations */
+    .envelope-wrapper {
+      perspective: 1000px;
+      animation: gentleFloat 3.4s ease-in-out infinite;
+      cursor: pointer;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .envelope-box {
+      position: relative;
+      width: 270px;
+      height: 180px;
+      margin: 0 auto;
+    }
+
+    .envelope-back {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(145deg, #fecdd3, #fda4af);
+      border-radius: 16px;
+      box-shadow: 0 18px 36px -10px rgba(225, 29, 72, 0.3);
+    }
+
+    .envelope-letter {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 12px;
+      height: 148px;
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 2;
+    }
+
+    .envelope-front {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 105px;
+      transform-origin: top center;
+      transition: transform 0.55s ease-in-out;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .wax-seal {
+      position: absolute;
+      top: 74px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 48px;
+      height: 48px;
+      background: radial-gradient(circle at 35% 35%, #fb7185, #e11d48 65%, #9f1239);
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(159, 18, 57, 0.45), inset 0 2px 4px rgba(255, 255, 255, 0.35);
+      z-index: 5;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .envelope-wrapper.opened {
+      animation: none;
+    }
+
+    .envelope-wrapper.opened .wax-seal {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.5);
+    }
+
+    .envelope-wrapper.opened .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    .envelope-wrapper.opened .envelope-letter {
+      transform: translateY(-76px);
+    }
+
+    /* Cute Shake / Bounce */
+    @keyframes cuteWiggle {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(-6deg) scale(1.06); }
+      75% { transform: rotate(6deg) scale(1.06); }
+    }
+
+    .animate-wiggle {
+      animation: cuteWiggle 1.8s ease-in-out infinite;
+    }
+
+    /* Primary Rose Gradient Button */
+    .btn-rose {
+      background: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);
+      color: #ffffff;
+      box-shadow: 0 10px 24px -6px rgba(225, 29, 72, 0.45);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn-rose:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 28px -6px rgba(225, 29, 72, 0.55);
+    }
+
+    .btn-rose:active {
+      transform: scale(0.97);
+    }
+
+    /* Activity Card Selected State */
+    .activity-card {
+      transition: all 0.22s ease;
+    }
+
+    .activity-card.selected {
+      background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%);
+      border-color: #e11d48;
+      box-shadow: 0 8px 20px -8px rgba(225, 29, 72, 0.3);
+    }
+
+    /* Day Pill Selected State */
+    .day-pill.selected {
+      background: linear-gradient(135deg, #f43f5e, #e11d48);
+      color: white;
+      border-color: #e11d48;
+      box-shadow: 0 6px 14px -4px rgba(225, 29, 72, 0.4);
+    }
+
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    /* Custom Scrollbar for Inbox */
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #fff1f2;
+      border-radius: 10px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #fda4af;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body class="relative flex flex-col items-center justify-center min-h-screen px-4 py-8">
+
+  <!-- Subtle Floating Background Hearts & Sparkles -->
+  <div id="floating-bg" class="floating-bg" aria-hidden="true"></div>
+
+  <!-- Confetti Canvas for Celebration -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 hidden transition-all duration-300">
+    <div id="toast-inner" class="px-5 py-3 rounded-2xl shadow-xl text-sm font-medium text-white bg-gray-900/90 backdrop-blur-md flex items-center gap-2">
+      <span id="toast-text"></span>
+    </div>
+  </div>
+
+  <!-- Main Container -->
+  <main class="relative z-10 w-full max-w-md mx-auto">
+
+    <!-- Progress Bar (Visible only on Steps 1 to 4) -->
+    <div id="progress-container" class="hidden mb-5 px-2">
+      <div class="flex items-center justify-between text-xs font-medium text-rose-700/80 mb-2">
+        <span id="progress-label">مرحله ۱ از ۴</span>
+        <span id="progress-percent">۲۵٪</span>
+      </div>
+      <div class="w-full h-2 bg-white/70 rounded-full overflow-hidden shadow-inner">
+        <div id="progress-bar" class="h-full bg-gradient-to-l from-rose-500 to-amber-500 rounded-full transition-all duration-500" style="width: 25%"></div>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- STEP 0: INTERACTIVE ENVELOPE               -->
+    <!-- ========================================== -->
+    <section id="step-0" class="step-section active text-center py-6">
+      <div class="mb-8">
+        <span class="inline-block px-4 py-1.5 rounded-full bg-white/80 text-rose-600 text-xs font-semibold shadow-sm mb-3 border border-rose-100">
+          ✨ دعوت‌نامه ویژه ✨
+        </span>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-gray-800 leading-relaxed">
+          یه دعوت‌نامه خاص برای تو دارم...
+        </h1>
+      </div>
+
+      <!-- Illustrated Envelope -->
+      <div id="envelope-trigger" class="envelope-wrapper my-10" role="button" tabindex="0" aria-label="باز کردن پاکت نامه">
+        <div class="envelope-box">
+          <div class="envelope-back"></div>
+
+          <!-- Inner Letter -->
+          <div class="envelope-letter">
+            <span class="text-3xl mb-1">💌</span>
+            <p class="text-xs font-bold text-rose-600">برای تویی که خاصی...</p>
+            <div class="w-14 h-1 bg-rose-100 rounded-full mt-2"></div>
+            <div class="w-10 h-1 bg-rose-100 rounded-full mt-1.5"></div>
+          </div>
+
+          <!-- Envelope Front Pocket SVG -->
+          <svg class="envelope-front" viewBox="0 0 270 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0 16 L135 102 L270 16 L270 180 L0 180 Z" fill="#fff1f2" />
+            <path d="M0 180 L135 92 L270 180 Z" fill="#ffe4e6" />
+            <path d="M0 16 L135 102 L270 16" stroke="#fecdd3" stroke-width="2" />
+          </svg>
+
+          <!-- Top Flap SVG -->
+          <svg class="envelope-flap" viewBox="0 0 270 105" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0 12 C0 5 5 0 12 0 L258 0 C265 0 270 5 270 12 L135 102 Z" fill="#fda4af" />
+          </svg>
+
+          <!-- Wax Heart Seal -->
+          <div class="wax-seal">
+            <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <p class="text-sm sm:text-base font-medium text-rose-700/90 mt-6 animate-pulse">
+        روی پاکت نامه بزن تا باز بشه 💌
+      </p>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- STEP 1A: THE INVITATION QUESTION           -->
+    <!-- ========================================== -->
+    <section id="step-1a" class="step-section">
+      <div class="glass-card rounded-3xl p-7 sm:p-8 text-center">
+        <div class="w-20 h-20 mx-auto mb-5 rounded-full bg-rose-50 flex items-center justify-center text-4xl shadow-inner border border-rose-100 animate-wiggle">
+          🌹
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-800 mb-3">
+          با من میای بیرون؟ ✨
+        </h2>
+        <p class="text-sm text-gray-500 mb-8 leading-relaxed">
+          دوست دارم چند ساعت قشنگ و به‌یادماندنی با هم بگذرونیم...
+        </p>
+
+        <div class="flex flex-col gap-3">
+          <button id="btn-yes-1a" class="btn-rose w-full py-4 rounded-2xl font-bold text-lg flex items-center justify-center gap-2">
+            <span>آره ❤️</span>
+          </button>
+          <button id="btn-no-1a" class="w-full py-3.5 rounded-2xl font-medium text-gray-600 bg-white/80 hover:bg-gray-100 border border-gray-200 transition-all">
+            نه
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- STEP 1B: FIRST PERSUASION                  -->
+    <!-- ========================================== -->
+    <section id="step-1b" class="step-section">
+      <div class="glass-card rounded-3xl p-7 sm:p-8 text-center">
+        <div class="w-20 h-20 mx-auto mb-5 rounded-full bg-amber-50 flex items-center justify-center text-4xl shadow-inner border border-amber-100 animate-wiggle">
+          🤨
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-800 mb-3">
+          مطمئنی نه؟ 🤨
+        </h2>
+        <p class="text-sm text-gray-500 mb-8 leading-relaxed">
+          یکم دیگه فکر کن... قول میدم خیلی خوش بگذره!
+        </p>
+
+        <div class="flex flex-col gap-3">
+          <button id="btn-yes-1b" class="btn-rose w-full py-4 rounded-2xl font-bold text-lg">
+            نه شوخی کردم 😅
+          </button>
+          <button id="btn-no-1b" class="w-full py-3.5 rounded-2xl font-medium text-gray-600 bg-white/80 hover:bg-gray-100 border border-gray-200 transition-all">
+            آره مطمئنم
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- STEP 1C: FINAL PERSUASION (ONLY YES)       -->
+    <!-- ========================================== -->
+    <section id="step-1c" class="step-section">
+      <div class="glass-card rounded-3xl p-7 sm:p-8 text-center">
+        <div class="w-20 h-20 mx-auto mb-5 rounded-full bg-rose-100 flex items-center justify-center text-4xl shadow-inner border border-rose-200 animate-bounce">
+          🥺
+        </div>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-rose-700 mb-4 leading-relaxed">
+          نه نمیشه همچین چیزی، دل منو نشکن 🥺💔
+        </h2>
+        <p class="text-sm text-gray-500 mb-8 leading-relaxed">
+          دیگه گزینه «نه» رو برداشتم، چاره‌ای جز اومدن نداری! 😉
+        </p>
+
+        <button id="btn-yes-1c" class="btn-rose w-full py-4 rounded-2xl font-bold text-lg">
+          قبول می‌کنم، میام! ❤️
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- STEP 2: DATE, DAY & TIME SELECTION         -->
+    <!-- ========================================== -->
+    <section id="step-2" class="step-section">
+      <div class="glass-card rounded-3xl p-6 sm:p-7">
+        <div class="text-center mb-6">
+          <h2 class="text-2xl font-extrabold text-gray-800 mb-1">کی بریم بیرون؟ 📅</h2>
+          <p class="text-xs text-gray-500">روز، تاریخ و ساعتی که برات راحت‌تره رو انتخاب کن</p>
+        </div>
+
+        <!-- Day of Week Pills -->
+        <div class="mb-5">
+          <label class="block text-sm font-bold text-gray-700 mb-2.5">روز هفته</label>
+          <div id="day-pills" class="grid grid-cols-4 gap-2">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Shamsi Date Dropdowns -->
+        <div class="mb-5">
+          <label class="block text-sm font-bold text-gray-700 mb-2.5">تاریخ (شمسی)</label>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <select id="shamsi-day" class="w-full p-3 rounded-2xl bg-white/90 border border-rose-100 text-sm font-medium text-gray-800 focus:outline-none focus:ring-2 focus:ring-rose-400">
+                <option value="">انتخاب روز...</option>
+              </select>
+            </div>
+            <div>
+              <select id="shamsi-month" class="w-full p-3 rounded-2xl bg-white/90 border border-rose-100 text-sm font-medium text-gray-800 focus:outline-none focus:ring-2 focus:ring-rose-400">
+                <option value="">انتخاب ماه...</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Time Presets & Custom Time -->
+        <div class="mb-6">
+          <label class="block text-sm font-bold text-gray-700 mb-2.5">ساعت قرار</label>
+          <div class="flex flex-wrap gap-2 mb-3">
+            <button type="button" data-time="17:00" class="time-preset px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-rose-100 text-gray-700 hover:border-rose-400 transition-all">
+              عصر ۱۷:۰۰
+            </button>
+            <button type="button" data-time="18:30" class="time-preset px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-rose-100 text-gray-700 hover:border-rose-400 transition-all">
+              غروب ۱۸:۳۰
+            </button>
+            <button type="button" data-time="20:00" class="time-preset px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-rose-100 text-gray-700 hover:border-rose-400 transition-all">
+              شب ۲۰:۰۰
+            </button>
+          </div>
+          <input id="custom-time" type="time" value="18:30" class="w-full p-3 rounded-2xl bg-white/90 border border-rose-100 text-sm font-semibold text-gray-800 focus:outline-none focus:ring-2 focus:ring-rose-400" />
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div class="flex items-center gap-3">
+          <button id="btn-back-2" class="px-5 py-3.5 rounded-2xl font-semibold text-sm text-gray-600 bg-white/80 border border-gray-200 hover:bg-gray-50">
+            قبلی
+          </button>
+          <button id="btn-next-2" class="btn-rose flex-1 py-3.5 rounded-2xl font-bold text-base">
+            مرحله بعدی ✨
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- STEP 3: ACTIVITY SUGGESTIONS               -->
+    <!-- ========================================== -->
+    <section id="step-3" class="step-section">
+      <div class="glass-card rounded-3xl p-6 sm:p-7">
+        <div class="text-center mb-5">
+          <h2 class="text-xl sm:text-2xl font-extrabold text-gray-800 mb-1.5 leading-snug">
+            چه پیشنهادی برای چند ساعت باهم گذروندن داری؟ ✨
+          </h2>
+          <p class="text-xs text-gray-500">می‌تونی یکی یا چند تا رو انتخاب کنی</p>
+        </div>
+
+        <div id="activities-list" class="space-y-3 mb-5">
+          <!-- 5 exact activity options populated by JS -->
+        </div>
+
+        <!-- Expandable Custom Activity Textarea -->
+        <div id="custom-activity-wrap" class="hidden mb-5 transition-all">
+          <textarea id="custom-activity-input" rows="3" placeholder="پیشنهاد خودت رو اینجا بنویس..." class="w-full p-3.5 rounded-2xl bg-white/95 border border-rose-200 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-rose-400 resize-none"></textarea>
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div class="flex items-center gap-3">
+          <button id="btn-back-3" class="px-5 py-3.5 rounded-2xl font-semibold text-sm text-gray-600 bg-white/80 border border-gray-200 hover:bg-gray-50">
+            قبلی
+          </button>
+          <button id="btn-next-3" class="btn-rose flex-1 py-3.5 rounded-2xl font-bold text-base">
+            مرحله آخر 💌
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- STEP 4: PERSONAL MESSAGE & SUBMIT          -->
+    <!-- ========================================== -->
+    <section id="step-4" class="step-section">
+      <div class="glass-card rounded-3xl p-6 sm:p-7">
+        <div class="text-center mb-6">
+          <h2 class="text-xl sm:text-2xl font-extrabold text-gray-800 mb-1.5 leading-snug">
+            و در آخر، یه پیام یا حرف برای من بنویس 💌
+          </h2>
+          <p class="text-xs text-gray-500">هر چی دوست داری بگو، مستقیم به دستم می‌رسه</p>
+        </div>
+
+        <div class="space-y-4 mb-6">
+          <div>
+            <label for="guest-name" class="block text-xs font-bold text-gray-600 mb-1.5">اسمت (اختیاری)</label>
+            <input id="guest-name" type="text" placeholder="مثلاً سارا..." class="w-full p-3.5 rounded-2xl bg-white/95 border border-rose-100 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-rose-400" />
+          </div>
+
+          <div>
+            <label for="guest-message" class="block text-xs font-bold text-gray-600 mb-1.5">پیام یا حرف آخر</label>
+            <textarea id="guest-message" rows="4" placeholder="هر حرفی، پیامی یا نکته‌ای دوست داری اینجا برام بنویس..." class="w-full p-3.5 rounded-2xl bg-white/95 border border-rose-100 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-rose-400 resize-none"></textarea>
+          </div>
+        </div>
+
+        <!-- Navigation & Submit -->
+        <div class="flex items-center gap-3">
+          <button id="btn-back-4" class="px-5 py-3.5 rounded-2xl font-semibold text-sm text-gray-600 bg-white/80 border border-gray-200 hover:bg-gray-50">
+            قبلی
+          </button>
+          <button id="btn-submit" class="btn-rose flex-1 py-3.5 rounded-2xl font-bold text-base flex items-center justify-center gap-2">
+            <span id="submit-text">ارسال پاسخ ❤️</span>
+            <svg id="submit-spinner" class="hidden w-5 h-5 animate-spin text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- STEP 5: CONFIRMATION & CELEBRATION         -->
+    <!-- ========================================== -->
+    <section id="step-5" class="step-section">
+      <div class="glass-card rounded-3xl p-6 sm:p-8 text-center">
+        <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-br from-rose-100 to-amber-100 flex items-center justify-center text-4xl shadow-inner">
+          🎉
+        </div>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-rose-700 mb-3 leading-relaxed">
+          همه چی با موفقیت ثبت شد و به دستم رسید! 🌹
+        </h2>
+        <p class="text-sm text-gray-600 mb-6">
+          بی‌صبرانه منتظر دیدنت هستم.
+        </p>
+
+        <!-- Summary Card -->
+        <div id="final-summary" class="text-right bg-white/80 rounded-2xl p-4 border border-rose-100 space-y-2.5 text-sm mb-6">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Optional Extra Direct Share Buttons (Shown only if configured in Settings) -->
+        <div id="direct-contact-wrap" class="hidden flex-col gap-2.5">
+          <a id="whatsapp-direct-btn" href="#" target="_blank" rel="noopener noreferrer" class="hidden w-full py-3 rounded-2xl font-semibold text-sm bg-emerald-500 hover:bg-emerald-600 text-white transition-all flex items-center justify-center gap-2 shadow-md">
+            <span>ارسال خلاصه در واتساپ 💬</span>
+          </a>
+          <a id="telegram-direct-btn" href="#" target="_blank" rel="noopener noreferrer" class="hidden w-full py-3 rounded-2xl font-semibold text-sm bg-sky-500 hover:bg-sky-600 text-white transition-all flex items-center justify-center gap-2 shadow-md">
+            <span>ارسال پیام در تلگرام ✈️</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================== -->
+  <!-- DISCREET SENDER INBOX TRIGGER (BOTTOM)     -->
+  <!-- ========================================== -->
+  <button id="open-inbox-btn" title="صندوق پاسخ‌های من" class="fixed bottom-4 left-4 z-30 w-10 h-10 rounded-full bg-white/60 hover:bg-white/95 backdrop-blur-md border border-rose-100 shadow-sm flex items-center justify-center text-rose-400 hover:text-rose-600 transition-all">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+    </svg>
+    <span id="inbox-badge" class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-600 text-white text-[10px] font-bold flex items-center justify-center">0</span>
+  </button>
+
+  <!-- ========================================== -->
+  <!-- SENDER INBOX MODAL                         -->
+  <!-- ========================================== -->
+  <div id="inbox-modal" class="fixed inset-0 z-50 hidden bg-gray-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl w-full max-w-lg max-h-[88vh] flex flex-col shadow-2xl overflow-hidden border border-rose-100">
+
+      <!-- Modal Header -->
+      <div class="px-6 py-4 bg-gradient-to-l from-rose-50 to-amber-50/60 border-b border-rose-100 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-xl">🔐</span>
+          <h3 class="font-extrabold text-gray-800 text-base">صندوق پاسخ‌های من</h3>
+        </div>
+        <button id="close-inbox-btn" class="w-8 h-8 rounded-full bg-white/80 hover:bg-rose-100 text-gray-500 flex items-center justify-center transition-colors">
+          ✕
+        </button>
+      </div>
+
+      <!-- PIN Lock View -->
+      <div id="inbox-pin-view" class="p-7 text-center">
+        <p class="text-sm font-bold text-gray-700 mb-2">رمز ۴ رقمی صندوق را وارد کن</p>
+        <p class="text-xs text-gray-400 mb-5">رمز پیش‌فرض: <span class="font-bold text-rose-500">1234</span> (در تنظیمات قابل تغییر است)</p>
+        <input id="pin-input" type="password" inputmode="numeric" maxlength="4" placeholder="••••" class="w-44 text-center tracking-[0.6em] text-2xl font-bold p-3 rounded-2xl border border-rose-200 bg-rose-50/40 focus:outline-none focus:ring-2 focus:ring-rose-400 mb-4" />
+        <div>
+          <button id="pin-submit-btn" class="btn-rose px-8 py-3 rounded-2xl font-bold text-sm">
+            ورود به صندوق
+          </button>
+        </div>
+      </div>
+
+      <!-- Unlocked Inbox Content -->
+      <div id="inbox-unlocked-view" class="hidden flex-1 flex flex-col overflow-hidden">
+        <!-- Tabs -->
+        <div class="flex border-b border-gray-100 px-4 pt-2 gap-2">
+          <button id="tab-responses" class="flex-1 py-2.5 text-sm font-bold text-rose-600 border-b-2 border-rose-600 transition-colors">
+            پاسخ‌ها (<span id="responses-count">0</span>)
+          </button>
+          <button id="tab-settings" class="flex-1 py-2.5 text-sm font-semibold text-gray-400 border-b-2 border-transparent hover:text-gray-600 transition-colors">
+            تنظیمات و لینک ⚙️
+          </button>
+        </div>
+
+        <!-- Responses List Tab -->
+        <div id="panel-responses" class="flex-1 overflow-y-auto custom-scroll p-4 space-y-3 bg-rose-50/30">
+          <div id="responses-container" class="space-y-3">
+            <!-- Populated in real-time by Firestore onSnapshot -->
+          </div>
+        </div>
+
+        <!-- Settings Tab -->
+        <div id="panel-settings" class="hidden flex-1 overflow-y-auto custom-scroll p-5 space-y-5">
+          <!-- Copy Shareable Link -->
+          <div class="p-4 rounded-2xl bg-rose-50/70 border border-rose-100">
+            <p class="text-xs font-bold text-rose-700 mb-2">لینک دعوت‌نامه برای ارسال به دیگران 🔗</p>
+            <div class="flex items-center gap-2">
+              <input id="share-link-input" type="text" readonly class="flex-1 text-xs p-2.5 rounded-xl bg-white border border-rose-100 text-gray-600 dir-ltr text-left" />
+              <button id="copy-link-btn" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold whitespace-nowrap">
+                کپی لینک
+              </button>
+            </div>
+          </div>
+
+          <!-- Change PIN -->
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1.5">تغییر رمز ۴ رقمی صندوق</label>
+            <input id="setting-pin" type="text" inputmode="numeric" maxlength="4" placeholder="مثلاً 1234" class="w-full p-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-rose-400" />
+          </div>
+
+          <!-- Optional Telegram Bot Notification -->
+          <div class="p-4 rounded-2xl bg-sky-50/60 border border-sky-100 space-y-3">
+            <p class="text-xs font-bold text-sky-800">اطلاع‌رسانی آنی در تلگرام (اختیاری) ✈️</p>
+            <p class="text-[11px] text-gray-500 leading-relaxed">اگر توکن ربات تلگرام و Chat ID خودت رو وارد کنی، هر وقت کسی فرم رو پر کنه همزمان به تلگرامت هم پیام میاد.</p>
+            <input id="setting-tg-token" type="text" placeholder="Telegram Bot Token (اختیاری)" class="w-full p-2.5 rounded-xl bg-white border border-sky-100 text-xs text-left" dir="ltr" />
+            <input id="setting-tg-chatid" type="text" placeholder="Telegram Chat ID (اختیاری)" class="w-full p-2.5 rounded-xl bg-white border border-sky-100 text-xs text-left" dir="ltr" />
+          </div>
+
+          <!-- Optional Direct Contact Buttons on Final Screen -->
+          <div class="p-4 rounded-2xl bg-emerald-50/60 border border-emerald-100 space-y-3">
+            <p class="text-xs font-bold text-emerald-800">دکمه ارتباط مستقیم در صفحه پایان (اختیاری)</p>
+            <input id="setting-whatsapp" type="text" placeholder="شماره واتساپ با کد کشور (مثلاً 989123456789)" class="w-full p-2.5 rounded-xl bg-white border border-emerald-100 text-xs text-left" dir="ltr" />
+            <input id="setting-tg-user" type="text" placeholder="آیدی تلگرام بدون @ (مثلاً myusername)" class="w-full p-2.5 rounded-xl bg-white border border-emerald-100 text-xs text-left" dir="ltr" />
+          </div>
+
+          <button id="save-settings-btn" class="btn-rose w-full py-3 rounded-2xl font-bold text-sm">
+            ذخیره تنظیمات 💾
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- APPLICATION LOGIC & FIREBASE FIRESTORE     -->
+  <!-- ========================================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      addDoc,
+      setDoc,
+      deleteDoc,
+      onSnapshot,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // ==========================================
+    // 1. STATE & CONSTANTS
+    // ==========================================
+    const DAYS_OF_WEEK = ['شنبه', 'یکشنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنجشنبه', 'جمعه'];
+    const SHAMSI_MONTHS = [
+      'فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور',
+      'مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند'
+    ];
+    const ACTIVITIES = [
+      { id: 'drive', label: 'با ماشین بریم دور دور', icon: '🚗' },
+      { id: 'cafe', label: 'بریم یه کافه بشینیم یه چیزی بخوریم', icon: '☕' },
+      { id: 'beach', label: 'بریم لب ساحل', icon: '🌊' },
+      { id: 'swing', label: 'بریم تاب بازی لب‌ساحل', icon: '🌅' },
+      { id: 'custom', label: 'خودتان چیزی اضافه کنید و تایپ کنید', icon: '✍️' }
+    ];
+
+    const appState = {
+      currentStep: '0',
+      noClickCount: 0,
+      dayOfWeek: '',
+      shamsiDay: '',
+      shamsiMonth: '',
+      time: '18:30',
+      selectedActivities: new Set(),
+      customActivity: '',
+      name: '',
+      message: ''
+    };
+
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let appId = typeof __app_id !== 'undefined' ? __app_id : 'date-invite-app';
+    let inboxUnlocked = false;
+    let appSettings = {
+      pin: '1234',
+      tgBotToken: '',
+      tgChatId: '',
+      whatsappNumber: '',
+      tgUsername: ''
+    };
+    let responsesCache = [];
+    let pendingDeleteId = null;
+
+    // ==========================================
+    // 2. HELPER UI FUNCTIONS
+    // ==========================================
+    function toPersianDigits(str) {
+      return String(str).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]);
+    }
+
+    let toastTimer = null;
+    function showToast(msg, isError = false) {
+      const toast = document.getElementById('toast');
+      const inner = document.getElementById('toast-inner');
+      const text = document.getElementById('toast-text');
+      text.textContent = msg;
+      inner.className = `px-5 py-3 rounded-2xl shadow-xl text-sm font-medium text-white backdrop-blur-md flex items-center gap-2 ${
+        isError ? 'bg-rose-600/95' : 'bg-gray-900/90'
+      }`;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3200);
+    }
+
+    function goToStep(stepId) {
+      document.querySelectorAll('.step-section').forEach((sec) => sec.classList.remove('active'));
+      const target = document.getElementById(`step-${stepId}`);
+      if (target) target.classList.add('active');
+      appState.currentStep = stepId;
+
+      // Update progress bar for steps 1–4
+      const progressContainer = document.getElementById('progress-container');
+      const progressBar = document.getElementById('progress-bar');
+      const progressLabel = document.getElementById('progress-label');
+      const progressPercent = document.getElementById('progress-percent');
+
+      const stepMap = {
+        '1a': { num: 1, pct: 25 },
+        '1b': { num: 1, pct: 25 },
+        '1c': { num: 1, pct: 25 },
+        '2': { num: 2, pct: 50 },
+        '3': { num: 3, pct: 75 },
+        '4': { num: 4, pct: 100 }
+      };
+
+      if (stepMap[stepId]) {
+        progressContainer.classList.remove('hidden');
+        progressBar.style.width = `${stepMap[stepId].pct}%`;
+        progressLabel.textContent = `مرحله ${toPersianDigits(stepMap[stepId].num)} از ۴`;
+        progressPercent.textContent = `${toPersianDigits(stepMap[stepId].pct)}٪`;
+      } else {
+        progressContainer.classList.add('hidden');
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==========================================
+    // 3. FLOATING HEARTS BACKGROUND
+    // ==========================================
+    function initFloatingBackground() {
+      const container = document.getElementById('floating-bg');
+      const symbols = ['❤️', '✨', '🌸', '💌', '💕'];
+      for (let i = 0; i < 16; i++) {
+        const el = document.createElement('span');
+        el.className = 'float-item';
+        el.textContent = symbols[i % symbols.length];
+        el.style.left = `${Math.random() * 96}%`;
+        el.style.fontSize = `${14 + Math.random() * 16}px`;
+        el.style.animationDuration = `${9 + Math.random() * 10}s`;
+        el.style.animationDelay = `${Math.random() * 8}s`;
+        container.appendChild(el);
+      }
+    }
+
+    // ==========================================
+    // 4. CONFETTI CELEBRATION ANIMATION
+    // ==========================================
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#e11d48', '#fb7185', '#f59e0b', '#ec4899', '#fda4af', '#fbbf24'];
+      const particles = [];
+
+      for (let i = 0; i < 110; i++) {
+        particles.push({
+          x: canvas.width / 2 + (Math.random() - 0.5) * 160,
+          y: canvas.height / 2 - 40,
+          vx: (Math.random() - 0.5) * 14,
+          vy: -Math.random() * 14 - 4,
+          size: Math.random() * 7 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rotation: Math.random() * 360,
+          vr: (Math.random() - 0.5) * 12,
+          alpha: 1
+        });
+      }
+
+      let frames = 0;
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let active = false;
+        particles.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.32;
+          p.rotation += p.vr;
+          if (frames > 75) p.alpha -= 0.015;
+          if (p.alpha > 0 && p.y < canvas.height + 20) {
+            active = true;
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.alpha);
+            ctx.translate(p.x, p.y);
+            ctx.rotate((p.rotation * Math.PI) / 180);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+            ctx.restore();
+          }
+        });
+        frames++;
+        if (active) {
+          requestAnimationFrame(animate);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      animate();
+    }
+
+    // ==========================================
+    // 5. POPULATE FORM OPTIONS (STEPS 2 & 3)
+    // ==========================================
+    function initFormControls() {
+      // Day of Week Pills
+      const dayPillsContainer = document.getElementById('day-pills');
+      DAYS_OF_WEEK.forEach((day) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = day;
+        btn.className = 'day-pill py-2.5 px-2 rounded-xl text-xs font-semibold bg-white/90 border border-rose-100 text-gray-700 hover:border-rose-300 transition-all';
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.day-pill').forEach((p) => p.classList.remove('selected'));
+          btn.classList.add('selected');
+          appState.dayOfWeek = day;
+        });
+        dayPillsContainer.appendChild(btn);
+      });
+
+      // Shamsi Days 1-31
+      const daySelect = document.getElementById('shamsi-day');
+      for (let i = 1; i <= 31; i++) {
+        const opt = document.createElement('option');
+        opt.value = String(i);
+        opt.textContent = toPersianDigits(i);
+        daySelect.appendChild(opt);
+      }
+
+      // Shamsi Months
+      const monthSelect = document.getElementById('shamsi-month');
+      SHAMSI_MONTHS.forEach((m) => {
+        const opt = document.createElement('option');
+        opt.value = m;
+        opt.textContent = m;
+        monthSelect.appendChild(opt);
+      });
+
+      // Time Presets
+      const timeInput = document.getElementById('custom-time');
+      document.querySelectorAll('.time-preset').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = btn.getAttribute('data-time');
+          timeInput.value = val;
+          appState.time = val;
+          document.querySelectorAll('.time-preset').forEach((b) => {
+            b.classList.remove('bg-rose-50', 'border-rose-400', 'text-rose-700');
+          });
+          btn.classList.add('bg-rose-50', 'border-rose-400', 'text-rose-700');
+        });
+      });
+      timeInput.addEventListener('change', (e) => {
+        appState.time = e.target.value;
+      });
+
+      // Activity Cards (Step 3)
+      const actContainer = document.getElementById('activities-list');
+      const customWrap = document.getElementById('custom-activity-wrap');
+
+      ACTIVITIES.forEach((act) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'activity-card w-full p-4 rounded-2xl bg-white/90 border border-rose-100 flex items-center justify-between text-right';
+        card.innerHTML = `
+          <div class="flex items-center gap-3">
+            <span class="text-2xl">${act.icon}</span>
+            <span class="text-sm font-bold text-gray-800">${act.label}</span>
+          </div>
+          <span class="check-dot w-5 h-5 rounded-full border-2 border-rose-200 flex items-center justify-center text-white text-xs transition-all"></span>
+        `;
+        card.addEventListener('click', () => {
+          if (appState.selectedActivities.has(act.id)) {
+            appState.selectedActivities.delete(act.id);
+            card.classList.remove('selected');
+            const dot = card.querySelector('.check-dot');
+            dot.classList.remove('bg-rose-600', 'border-rose-600');
+            dot.textContent = '';
+          } else {
+            appState.selectedActivities.add(act.id);
+            card.classList.add('selected');
+            const dot = card.querySelector('.check-dot');
+            dot.classList.add('bg-rose-600', 'border-rose-600');
+            dot.textContent = '✓';
+          }
+
+          if (appState.selectedActivities.has('custom')) {
+            customWrap.classList.remove('hidden');
+          } else {
+            customWrap.classList.add('hidden');
+          }
+        });
+        actContainer.appendChild(card);
+      });
+    }
+
+    // ==========================================
+    // 6. STEP NAVIGATION HANDLERS
+    // ==========================================
+    function initNavigation() {
+      // Step 0: Envelope Click
+      const envelopeTrigger = document.getElementById('envelope-trigger');
+      let envelopeOpened = false;
+      const openEnvelope = () => {
+        if (envelopeOpened) return;
+        envelopeOpened = true;
+        envelopeTrigger.classList.add('opened');
+        setTimeout(() => {
+          goToStep('1a');
+        }, 850);
+      };
+      envelopeTrigger.addEventListener('click', openEnvelope);
+      envelopeTrigger.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') openEnvelope();
+      });
+
+      // Step 1A
+      document.getElementById('btn-yes-1a').addEventListener('click', () => {
+        appState.noClickCount = 0;
+        goToStep('2');
+      });
+      document.getElementById('btn-no-1a').addEventListener('click', () => {
+        appState.noClickCount = 1;
+        goToStep('1b');
+      });
+
+      // Step 1B
+      document.getElementById('btn-yes-1b').addEventListener('click', () => {
+        goToStep('2');
+      });
+      document.getElementById('btn-no-1b').addEventListener('click', () => {
+        appState.noClickCount = 2;
+        goToStep('1c');
+      });
+
+      // Step 1C (Only Yes)
+      document.getElementById('btn-yes-1c').addEventListener('click', () => {
+        goToStep('2');
+      });
+
+      // Step 2 Back & Next
+      document.getElementById('btn-back-2').addEventListener('click', () => goToStep('1a'));
+      document.getElementById('btn-next-2').addEventListener('click', () => {
+        appState.shamsiDay = document.getElementById('shamsi-day').value;
+        appState.shamsiMonth = document.getElementById('shamsi-month').value;
+        appState.time = document.getElementById('custom-time').value;
+
+        if (!appState.dayOfWeek) {
+          showToast('لطفاً روز هفته رو انتخاب کن 📅', true);
+          return;
+        }
+        if (!appState.shamsiDay || !appState.shamsiMonth) {
+          showToast('لطفاً روز و ماه تاریخ رو انتخاب کن 🌸', true);
+          return;
+        }
+        if (!appState.time) {
+          showToast('لطفاً ساعت قرار رو مشخص کن ⏰', true);
+          return;
+        }
+        goToStep('3');
+      });
+
+      // Step 3 Back & Next
+      document.getElementById('btn-back-3').addEventListener('click', () => goToStep('2'));
+      document.getElementById('btn-next-3').addEventListener('click', () => {
+        appState.customActivity = document.getElementById('custom-activity-input').value.trim();
+        if (appState.selectedActivities.size === 0) {
+          showToast('حداقل یکی از پیشنهادها رو انتخاب کن ✨', true);
+          return;
+        }
+        if (appState.selectedActivities.has('custom') && appState.selectedActivities.size === 1 && !appState.customActivity) {
+          showToast('پیشنهاد خودت رو داخل کادر بنویس ✍️', true);
+          return;
+        }
+        goToStep('4');
+      });
+
+      // Step 4 Back & Submit
+      document.getElementById('btn-back-4').addEventListener('click', () => goToStep('3'));
+      document.getElementById('btn-submit').addEventListener('click', handleFinalSubmit);
+    }
+
+    // ==========================================
+    // 7. FIREBASE INITIALIZATION & REAL-TIME SYNC
+    // ==========================================
+    async function initFirebase() {
+      try {
+        if (typeof __firebase_config === 'undefined') {
+          console.warn('Firebase config not found in environment.');
+          return;
+        }
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        // RULE 3: Authenticate FIRST before any Firestore operation
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+          currentUser = cred.user;
+        } else {
+          const cred = await signInAnonymously(auth);
+          currentUser = cred.user;
+        }
+
+        if (!currentUser) return;
+
+        // Listen to Settings Document (RULE 1: Strict public path)
+        const settingsRef = doc(db, 'artifacts', appId, 'public', 'data', 'date_settings', 'config');
+        onSnapshot(
+          settingsRef,
+          (snap) => {
+            if (snap.exists()) {
+              const data = snap.data();
+              appSettings = {
+                pin: data.pin || '1234',
+                tgBotToken: data.tgBotToken || '',
+                tgChatId: data.tgChatId || '',
+                whatsappNumber: data.whatsappNumber || '',
+                tgUsername: data.tgUsername || ''
+              };
+              populateSettingsInputs();
+            }
+          },
+          (err) => {
+            console.error('Settings snapshot error:', err);
+          }
+        );
+
+        // Listen to Responses Collection (RULE 1 & RULE 2: Simple collection query, sort in JS)
+        const responsesRef = collection(db, 'artifacts', appId, 'public', 'data', 'date_responses');
+        onSnapshot(
+          responsesRef,
+          (snapshot) => {
+            const list = [];
+            snapshot.forEach((docSnap) => {
+              list.push({ id: docSnap.id, ...docSnap.data() });
+            });
+            // Sort newest first in JS memory
+            list.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+            responsesCache = list;
+            renderInboxResponses();
+          },
+          (err) => {
+            console.error('Responses snapshot error:', err);
+          }
+        );
+      } catch (error) {
+        console.error('Firebase init error:', error);
+      }
+    }
+
+    // ==========================================
+    // 8. FINAL SUBMISSION LOGIC
+    // ==========================================
+    async function handleFinalSubmit() {
+      const submitBtn = document.getElementById('btn-submit');
+      const submitText = document.getElementById('submit-text');
+      const spinner = document.getElementById('submit-spinner');
+
+      appState.name = document.getElementById('guest-name').value.trim();
+      appState.message = document.getElementById('guest-message').value.trim();
+
+      const chosenLabels = ACTIVITIES
+        .filter((a) => appState.selectedActivities.has(a.id) && a.id !== 'custom')
+        .map((a) => `${a.icon} ${a.label}`);
+
+      if (appState.selectedActivities.has('custom') && appState.customActivity) {
+        chosenLabels.push(`✍️ ${appState.customActivity}`);
+      }
+
+      const persianDateStr = `${toPersianDigits(appState.shamsiDay)} ${appState.shamsiMonth}`;
+      const payload = {
+        name: appState.name || 'ناشناس',
+        dayOfWeek: appState.dayOfWeek,
+        persianDate: persianDateStr,
+        time: toPersianDigits(appState.time),
+        activities: chosenLabels,
+        customActivity: appState.customActivity || '',
+        message: appState.message || 'بدون پیام اضافی',
+        noClickCount: appState.noClickCount,
+        createdAtMs: Date.now(),
+        createdAt: serverTimestamp()
+      };
+
+      submitBtn.disabled = true;
+      submitText.textContent = 'در حال ارسال...';
+      spinner.classList.remove('hidden');
+
+      try {
+        // Save to Firestore if initialized and authenticated
+        if (db && currentUser) {
+          const responsesRef = collection(db, 'artifacts', appId, 'public', 'data', 'date_responses');
+          await addDoc(responsesRef, payload);
+        }
+
+        // Optional Telegram Bot Notification (gracefully ignored if not configured or fails)
+        if (appSettings.tgBotToken && appSettings.tgChatId) {
+          sendTelegramNotification(payload).catch(() => {});
+        }
+
+        renderFinalSummary(payload);
+        goToStep('5');
+        launchConfetti();
+      } catch (err) {
+        console.error('Submit error:', err);
+        showToast('یه لحظه ارتباط کند بود، اما دوباره تلاش کن ❤️', true);
+      } finally {
+        submitBtn.disabled = false;
+        submitText.textContent = 'ارسال پاسخ ❤️';
+        spinner.classList.add('hidden');
+      }
+    }
+
+    async function sendTelegramNotification(p) {
+      const noStatus =
+        p.noClickCount === 0
+          ? 'مستقیم قبول کرد! ❤️'
+          : p.noClickCount === 1
+          ? 'یه بار شوخی کرد و بعد قبول کرد 😅'
+          : 'با اصرار و دل‌نشکستن قبول کرد! 🥺❤️';
+
+      const text = [
+        '💌 پاسخ جدید برای دعوت‌نامه قرار ملاقات!',
+        `👤 نام: ${p.name}`,
+        `💘 وضعیت قبول: ${noStatus}`,
+        `📅 زمان: ${p.dayOfWeek} ${p.persianDate} ساعت ${p.time}`,
+        `✨ پیشنهادها:\n${p.activities.join('\n')}`,
+        `💬 پیام: ${p.message}`
+      ].join('\n\n');
+
+      await fetch(`https://api.telegram.org/bot${appSettings.tgBotToken}/sendMessage`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          chat_id: appSettings.tgChatId,
+          text
+        })
+      });
+    }
+
+    function renderFinalSummary(p) {
+      const container = document.getElementById('final-summary');
+      container.innerHTML = `
+        <div class="flex justify-between items-center border-b border-rose-50 pb-2">
+          <span class="text-gray-500 text-xs">روز و تاریخ:</span>
+          <span class="font-bold text-gray-800">${p.dayOfWeek}، ${p.persianDate}</span>
+        </div>
+        <div class="flex justify-between items-center border-b border-rose-50 pb-2">
+          <span class="text-gray-500 text-xs">ساعت:</span>
+          <span class="font-bold text-gray-800">${p.time}</span>
+        </div>
+        <div class="border-b border-rose-50 pb-2">
+          <span class="text-gray-500 text-xs block mb-1">پیشنهادها:</span>
+          <div class="flex flex-wrap gap-1.5">
+            ${p.activities.map((a) => `<span class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 text-xs font-semibold">${escapeHtml(a)}</span>`).join('')}
+          </div>
+        </div>
+        <div>
+          <span class="text-gray-500 text-xs block mb-1">پیام تو:</span>
+          <p class="text-gray-700 text-xs leading-relaxed">${escapeHtml(p.message)}</p>
+        </div>
+      `;
+
+      // Optional direct contact links if sender configured them
+      const wrap = document.getElementById('direct-contact-wrap');
+      const waBtn = document.getElementById('whatsapp-direct-btn');
+      const tgBtn = document.getElementById('telegram-direct-btn');
+      let hasDirect = false;
+
+      const summaryPlain = `سلام ❤️ دعوت‌نامه قرار رو جواب دادم!\n📅 ${p.dayOfWeek} ${p.persianDate} ساعت ${p.time}\n✨ ${p.activities.join('، ')}\n💌 ${p.message}`;
+
+      if (appSettings.whatsappNumber) {
+        waBtn.href = `https://wa.me/${appSettings.whatsappNumber.replace(/\D/g, '')}?text=${encodeURIComponent(summaryPlain)}`;
+        waBtn.classList.remove('hidden');
+        hasDirect = true;
+      }
+      if (appSettings.tgUsername) {
+        tgBtn.href = `https://t.me/${appSettings.tgUsername.replace('@', '')}`;
+        tgBtn.classList.remove('hidden');
+        hasDirect = true;
+      }
+      if (hasDirect) {
+        wrap.classList.remove('hidden');
+        wrap.classList.add('flex');
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // ==========================================
+    // 9. SENDER INBOX & SETTINGS LOGIC
+    // ==========================================
+    function populateSettingsInputs() {
+      document.getElementById('setting-pin').value = appSettings.pin || '1234';
+      document.getElementById('setting-tg-token').value = appSettings.tgBotToken || '';
+      document.getElementById('setting-tg-chatid').value = appSettings.tgChatId || '';
+      document.getElementById('setting-whatsapp').value = appSettings.whatsappNumber || '';
+      document.getElementById('setting-tg-user').value = appSettings.tgUsername || '';
+    }
+
+    function renderInboxResponses() {
+      const badge = document.getElementById('inbox-badge');
+      const countEl = document.getElementById('responses-count');
+      const container = document.getElementById('responses-container');
+
+      countEl.textContent = toPersianDigits(responsesCache.length);
+      if (responsesCache.length > 0) {
+        badge.textContent = toPersianDigits(responsesCache.length);
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+
+      if (responsesCache.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-12 text-gray-400">
+            <div class="text-4xl mb-2">📭</div>
+            <p class="text-sm font-medium">هنوز پاسخی ثبت نشده است</p>
+            <p class="text-xs mt-1">لینک دعوت‌نامه رو از تب «تنظیمات و لینک» کپی کن و بفرست!</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = responsesCache
+        .map((item) => {
+          const noBadge =
+            item.noClickCount === 0
+              ? '<span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold">مستقیم قبول کرد ❤️</span>'
+              : item.noClickCount === 1
+              ? '<span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 text-[11px] font-bold">یه بار شوخی کرد 😅</span>'
+              : '<span class="px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 text-[11px] font-bold">با اصرار قبول کرد 🥺</span>';
+
+          const isConfirming = pendingDeleteId === item.id;
+
+          return `
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-rose-100 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="font-extrabold text-gray-800 text-sm">👤 ${escapeHtml(item.name || 'ناشناس')}</span>
+                  ${noBadge}
+                </div>
+                ${
+                  isConfirming
+                    ? `<div class="flex items-center gap-1">
+                         <button data-confirm-del="${item.id}" class="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-[11px] font-bold">حذف کن</button>
+                         <button data-cancel-del="${item.id}" class="px-2 py-1 rounded-lg bg-gray-100 text-gray-600 text-[11px]">لغو</button>
+                       </div>`
+                    : `<button data-ask-del="${item.id}" class="text-xs text-gray-400 hover:text-rose-600 px-2 py-1 rounded-lg hover:bg-rose-50 transition-colors">حذف</button>`
+                }
+              </div>
+
+              <div class="text-xs text-gray-600 bg-rose-50/50 rounded-xl p-2.5 flex flex-wrap gap-x-4 gap-y-1">
+                <span>📅 <strong>${escapeHtml(item.dayOfWeek || '')} ${escapeHtml(item.persianDate || '')}</strong></span>
+                <span>⏰ ساعت <strong>${escapeHtml(item.time || '')}</strong></span>
+              </div>
+
+              <div class="flex flex-wrap gap-1.5">
+                ${(item.activities || [])
+                  .map((a) => `<span class="px-2.5 py-1 rounded-lg bg-amber-50/70 text-amber-900 text-xs font-medium">${escapeHtml(a)}</span>`)
+                  .join('')}
+              </div>
+
+              <div class="text-xs text-gray-700 bg-gray-50 rounded-xl p-3 leading-relaxed border border-gray-100">
+                <span class="font-bold text-gray-500 block mb-1">💌 پیام:</span>
+                ${escapeHtml(item.message || 'بدون پیام')}
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      // Attach delete handlers
+      container.querySelectorAll('[data-ask-del]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          pendingDeleteId = btn.getAttribute('data-ask-del');
+          renderInboxResponses();
+        });
+      });
+      container.querySelectorAll('[data-cancel-del]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          pendingDeleteId = null;
+          renderInboxResponses();
+        });
+      });
+      container.querySelectorAll('[data-confirm-del]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const id = btn.getAttribute('data-confirm-del');
+          pendingDeleteId = null;
+          if (db && currentUser) {
+            try {
+              await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'date_responses', id));
+              showToast('پاسخ با موفقیت حذف شد');
+            } catch (e) {
+              console.error('Delete error:', e);
+              showToast('خطا در حذف پیام', true);
+            }
+          }
+        });
+      });
+    }
+
+    function initInboxModal() {
+      const modal = document.getElementById('inbox-modal');
+      const openBtn = document.getElementById('open-inbox-btn');
+      const closeBtn = document.getElementById('close-inbox-btn');
+      const pinView = document.getElementById('inbox-pin-view');
+      const unlockedView = document.getElementById('inbox-unlocked-view');
+      const pinInput = document.getElementById('pin-input');
+      const pinSubmit = document.getElementById('pin-submit-btn');
+
+      const tabResponses = document.getElementById('tab-responses');
+      const tabSettings = document.getElementById('tab-settings');
+      const panelResponses = document.getElementById('panel-responses');
+      const panelSettings = document.getElementById('panel-settings');
+
+      const shareLinkInput = document.getElementById('share-link-input');
+      shareLinkInput.value = window.location.href;
+
+      openBtn.addEventListener('click', () => {
+        modal.classList.remove('hidden');
+        if (inboxUnlocked) {
+          pinView.classList.add('hidden');
+          unlockedView.classList.remove('hidden');
+        } else {
+          pinView.classList.remove('hidden');
+          unlockedView.classList.add('hidden');
+          pinInput.value = '';
+          setTimeout(() => pinInput.focus(), 100);
+        }
+      });
+
+      closeBtn.addEventListener('click', () => {
+        modal.classList.add('hidden');
+      });
+
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) modal.classList.add('hidden');
+      });
+
+      const checkPin = () => {
+        const entered = pinInput.value.trim();
+        if (entered === (appSettings.pin || '1234')) {
+          inboxUnlocked = true;
+          pinView.classList.add('hidden');
+          unlockedView.classList.remove('hidden');
+          populateSettingsInputs();
+        } else {
+          showToast('رمز اشتباه است! 🤨', true);
+          pinInput.value = '';
+        }
+      };
+
+      pinSubmit.addEventListener('click', checkPin);
+      pinInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') checkPin();
+      });
+
+      // Tabs
+      tabResponses.addEventListener('click', () => {
+        tabResponses.classList.add('text-rose-600', 'border-rose-600');
+        tabResponses.classList.remove('text-gray-400', 'border-transparent');
+        tabSettings.classList.remove('text-rose-600', 'border-rose-600');
+        tabSettings.classList.add('text-gray-400', 'border-transparent');
+        panelResponses.classList.remove('hidden');
+        panelSettings.classList.add('hidden');
+      });
+
+      tabSettings.addEventListener('click', () => {
+        tabSettings.classList.add('text-rose-600', 'border-rose-600');
+        tabSettings.classList.remove('text-gray-400', 'border-transparent');
+        tabResponses.classList.remove('text-rose-600', 'border-rose-600');
+        tabResponses.classList.add('text-gray-400', 'border-transparent');
+        panelSettings.classList.remove('hidden');
+        panelResponses.classList.add('hidden');
+      });
+
+      // Copy Link (using execCommand for iframe compatibility)
+      document.getElementById('copy-link-btn').addEventListener('click', () => {
+        shareLinkInput.select();
+        shareLinkInput.setSelectionRange(0, 99999);
+        try {
+          document.execCommand('copy');
+          showToast('لینک دعوت‌نامه کپی شد! 🔗');
+        } catch {
+          showToast('لطفاً لینک را دستی کپی کنید', true);
+        }
+      });
+
+      // Save Settings
+      document.getElementById('save-settings-btn').addEventListener('click', async () => {
+        const newPin = document.getElementById('setting-pin').value.trim();
+        if (!/^\d{4}$/.test(newPin)) {
+          showToast('رمز باید دقیقاً ۴ رقم انگلیسی باشد', true);
+          return;
+        }
+
+        const updated = {
+          pin: newPin,
+          tgBotToken: document.getElementById('setting-tg-token').value.trim(),
+          tgChatId: document.getElementById('setting-tg-chatid').value.trim(),
+          whatsappNumber: document.getElementById('setting-whatsapp').value.trim(),
+          tgUsername: document.getElementById('setting-tg-user').value.trim()
+        };
+
+        appSettings = updated;
+
+        if (db && currentUser) {
+          try {
+            const settingsRef = doc(db, 'artifacts', appId, 'public', 'data', 'date_settings', 'config');
+            await setDoc(settingsRef, updated, { merge: true });
+            showToast('تنظیمات با موفقیت ذخیره شد ✅');
+          } catch (err) {
+            console.error('Save settings error:', err);
+            showToast('خطا در ذخیره تنظیمات', true);
+          }
+        } else {
+          showToast('تنظیمات در همین نشست اعمال شد ✅');
+        }
+      });
+    }
+
+    // ==========================================
+    // 10. BOOTSTRAP APP
+    // ==========================================
+    window.addEventListener('DOMContentLoaded', () => {
+      initFloatingBackground();
+      initFormControls();
+      initNavigation();
+      initInboxModal();
+      initFirebase();
+    });
+  </script>
+</body>
+</html>
